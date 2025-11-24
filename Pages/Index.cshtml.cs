@@ -40,17 +40,42 @@ namespace Web.Pages
 
         public async Task<IActionResult> OnPostAsync()
         {
-            if (Upload != null && Upload.Length > 0)
-            {
-                var imagesUrl = _options.ApiUrl;
 
-                using (var image = new StreamContent(Upload.OpenReadStream()))
-                {
-                    image.Headers.ContentType = new MediaTypeHeaderValue(Upload.ContentType);
-                    var response = await _httpClient.PostAsync(imagesUrl, image);
-                }
+            if (Upload == null || Upload.Length == 0)
+            {
+                ModelState.AddModelError("Upload", "โปรดเลือกไฟล์รูปเพื่ออัพโหลด");
+                return Page();
             }
+
+            // ตรวจสอบขนาดไฟล์ไม่เกิน 10MB
+            const long maxFileSize = 10 * 1024 * 1024; // 10MB
+            if (Upload.Length > maxFileSize)
+            {
+                ModelState.AddModelError("Upload", "ไม่ได้นะ ต้องอัพไฟล์ขนาดน้อยกว่า 10mb");
+                return Page();
+            }
+
+            // ตรวจสอบนามสกุลไฟล์เท่านั้น
+            var allowedExt = new[] { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff", ".tif" };
+            var ext = System.IO.Path.GetExtension(Upload.FileName)?.ToLowerInvariant();
+            if (string.IsNullOrEmpty(ext) || !allowedExt.Contains(ext))
+            {
+            ModelState.AddModelError("Upload", "นามสกุลไฟล์ไม่รองรับ");
+            return Page();
+            }
+
+            // อัพโหลดจริง
+            var imagesUrl = _options.ApiUrl;
+            using (var imageContent = new StreamContent(Upload.OpenReadStream()))
+            {
+            if (!string.IsNullOrEmpty(Upload.ContentType))
+            {
+                imageContent.Headers.ContentType = new MediaTypeHeaderValue(Upload.ContentType);
+            }
+            var response = await _httpClient.PostAsync(imagesUrl, imageContent);
+            }
+
             return RedirectToPage("/Index");
-        }
+        }                
     }
 }
