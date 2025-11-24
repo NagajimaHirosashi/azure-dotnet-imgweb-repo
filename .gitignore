@@ -1,0 +1,59 @@
+# Visual Studio / .NET generated files
+.vs/
+.vscode/
+
+# Build folders
+[Bb]in/
+[Oo]bj/
+obj/
+bin/
+
+# Rider
+.idea/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.resharper
+
+# NuGet
+packages/
+*.nupkg
+.nuget/
+project.assets.json
+project.lock.json
+
+# Dotnet tool and artifacts
+artifacts/
+.dotnet/
+
+# Publish outputs
+publish/
+PublishProfiles/
+
+# Logs and databases
+*.log
+TestResults/
+*.coverage
+coverage/
+*.sqlite
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary
+temp/
+tmp/
+
+# Rider and IntelliJ
+*.iml
+
+# Ignore package manager folders
+node_modules/
+
+# Static web assets build output (if present)
+wwwroot/
